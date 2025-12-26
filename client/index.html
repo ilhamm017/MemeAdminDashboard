@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-logo">
+                <h1>Meme<span>Admin</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="btn-add-item" class="btn btn-primary">+ Add New Meme</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Filter & Search Section -->
+            <section class="ops-bar">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search title, URL, notes...">
+                </div>
+                <div class="filters-container">
+                    <select id="filter-status">
+                        <option value="">All Status</option>
+                        <option value="Draft">Draft</option>
+                        <option value="Ready">Ready</option>
+                        <option value="Posted">Posted</option>
+                        <option value="Archived">Archived</option>
+                    </select>
+                    <select id="filter-platform">
+                        <option value="">All Platforms</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="YouTube">YouTube</option>
+                    </select>
+                    <button id="btn-reset-filters" class="btn btn-text">Reset</button>
+                </div>
+            </section>
+
+            <!-- Table Section -->
+            <section class="table-container">
+                <table id="meme-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="id">ID <span>↕</span></th>
+                            <th data-sort="title">Title/Source <span>↕</span></th>
+                            <th data-sort="platform">Platform <span>↕</span></th>
+                            <th data-sort="category">Category <span>↕</span></th>
+                            <th data-sort="status">Status <span>↕</span></th>
+                            <th data-sort="viralScore">Viral Score <span>↕</span></th>
+                            <th>Download</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="meme-table-body">
+                        <!-- Rows will be injected here -->
+                    </tbody>
+                </table>
+                <div id="loading-indicator" class="hidden">Loading...</div>
+                <div id="empty-state" class="hidden">No memes found. Add one!</div>
+            </section>
+        </main>
+
+        <!-- Modal for Add/Edit -->
+        <div id="item-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Add New Meme</h2>
+                    <button id="btn-close-modal" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="item-form">
+                        <input type="hidden" id="item-id">
+                        <div class="form-group">
+                            <label>Media Source</label>
+                            <div class="tabs">
+                                <label><input type="radio" name="sourceType" value="url" checked
+                                        onchange="toggleSource('url')"> From URL</label>
+                                <label><input type="radio" name="sourceType" value="file"
+                                        onchange="toggleSource('file')"> Manual Upload</label>
+                            </div>
+                        </div>
+                        <div class="form-group" id="group-url">
+                            <label for="item-source">Source URL *</label>
+                            <input type="url" id="item-source" placeholder="https://...">
+                        </div>
+                        <div class="form-group hidden" id="group-file">
+                            <label for="item-file">Upload File</label>
+                            <input type="file" id="item-file" accept="image/*,video/*">
+                            <div id="file-preview"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-title">Title</label>
+                            <input type="text" id="item-title" placeholder="Funny meme title">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="item-platform">Platform</label>
+                                <select id="item-platform">
+                                    <option value="Facebook">Facebook</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="TikTok">TikTok</option>
+                                    <option value="YouTube">YouTube</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="item-status">Status</label>
+                                <select id="item-status">
+                                    <option value="Draft">Draft</option>
+                                    <option value="Ready">Ready</option>
+                                    <option value="Posted">Posted</option>
+                                    <option value="Archived">Archived</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="item-category">Category</label>
+                                <input type="text" id="item-category" placeholder="e.g. Political">
+                            </div>
+                            <div class="form-group">
+                                <label for="item-viral">Viral Score (1-100)</label>
+                                <input type="number" id="item-viral" min="0" max="100">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-notes">Notes</label>
+                            <textarea id="item-notes" rows="3" placeholder="Context or narrative..."></textarea>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" id="btn-cancel">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="btn-save">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
